@@ -1,11 +1,12 @@
-/* Unnest Studio Service Worker — Offline Caching (CyberChef model) */
-const CACHE_NAME = 'unnest-studio-v2.1.0';
+/* Unnest Studio Service Worker — Offline Caching (TedCraft / Edulis) */
+const CACHE_NAME = 'unnest-studio-v2.2.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './unnest_studio.html',
   './manifest.json',
-  'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200'
+  './favicon.svg',
+  'https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&display=swap'
 ];
 
 self.addEventListener('install', event => {
