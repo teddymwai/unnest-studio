@@ -1792,6 +1792,29 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+
+  .ecosystem-referrer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .ecosystem-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .ecosystem-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
 </style>
 </head>
 <body>
@@ -2360,6 +2383,18 @@
         </a>
       </div>
     </div>
+
+    <section class="ecosystem-referrer" aria-label="More from TedCraft and Edulis SSH">
+      <div class="ecosystem-eyebrow">MORE FROM TEDCRAFT &amp; EDULIS SSH</div>
+      <nav class="ecosystem-strip" aria-label="TedCraft and Edulis ecosystem links">
+        <a class="hig-filter-pill" href="https://tedcraft.dev/" target="_blank" rel="noopener noreferrer" data-tooltip="TedCraft Portfolio &amp; Dossier" data-tooltip-title="tedcraft.dev">tedcraft.dev</a>
+        <a class="hig-filter-pill" href="https://blog.tedcraft.dev/" target="_blank" rel="noopener noreferrer" data-tooltip="Engineering &amp; security articles by Ted Mwai" data-tooltip-title="blog.tedcraft.dev">blog.tedcraft.dev</a>
+        <a class="hig-filter-pill" href="https://teddymwai.github.io/unnest-studio/" target="_blank" rel="noopener noreferrer" data-tooltip="Local-first JSON/NDJSON to CSV &amp; XLSX workbench" data-tooltip-title="UnnestStudio">UnnestStudio</a>
+        <a class="hig-filter-pill" href="https://teddymwai.github.io/nice-framework-mapper/" target="_blank" rel="noopener noreferrer" data-tooltip="Browser-only NIST SP 800-181 TKS mapper" data-tooltip-title="NICE Competence Mapper">NICE Competence Mapper</a>
+        <a class="hig-filter-pill" href="https://tedcraft.dev/works/" target="_blank" rel="noopener noreferrer" data-tooltip="Full TedCraft tools &amp; systems catalogue" data-tooltip-title="Works Catalogue">Works Catalogue</a>
+        <a class="hig-filter-pill" href="https://github.com/teddymwai/unnest-studio" target="_blank" rel="noopener noreferrer" data-tooltip="Unnest Studio repository on GitHub" data-tooltip-title="GitHub Source">GitHub Source</a>
+      </nav>
+    </section>
 
     <div class="guidance-legal-row">
       <div>
