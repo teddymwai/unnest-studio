@@ -1234,6 +1234,265 @@
     gap: 12px;
   }
 
+  /* ── Selective Field Extractor View ───────────────────────────────────── */
+  #extract-view {
+    padding: 16px;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .extract-controls-card {
+    background: var(--color-bg-card-solid);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .extract-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .extract-input-wrap {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+  }
+
+  .extract-input-wrap:focus-within {
+    border-color: var(--champagne);
+  }
+
+  .extract-input-wrap input {
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-text-main);
+  }
+
+  .extract-pills-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 76px;
+    overflow-y: auto;
+    padding-top: 2px;
+  }
+
+  .extract-field-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    min-height: 26px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-subtle);
+    color: var(--color-text-main);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+
+  .extract-field-pill:hover {
+    border-color: var(--champagne);
+  }
+
+  .extract-field-pill:active {
+    transform: scale(0.97);
+  }
+
+  .extract-field-pill.active {
+    background: rgba(212, 168, 83, 0.16);
+    border-color: var(--champagne);
+    color: var(--champagne);
+  }
+
+  .extract-pill-count {
+    font-size: 10px;
+    opacity: 0.72;
+  }
+
+  .extract-path-scope {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--color-border);
+  }
+
+  .extract-path-scope.visible {
+    display: flex;
+  }
+
+  .extract-path-scope-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10.5px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  .extract-path-scope-actions {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .extract-scope-link {
+    background: none;
+    border: none;
+    color: var(--champagne);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    cursor: pointer;
+    padding: 0 2px;
+  }
+
+  .extract-scope-link:hover {
+    text-decoration: underline;
+  }
+
+  .extract-path-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .extract-path-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px 3px 10px;
+    min-height: 26px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-subtle);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+
+  .extract-path-chip.active {
+    background: rgba(212, 168, 83, 0.14);
+    border-color: var(--champagne);
+    color: var(--color-text-main);
+  }
+
+  .extract-path-only {
+    font-size: 9.5px;
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-card-solid);
+    color: var(--muted);
+    cursor: pointer;
+    margin-left: 2px;
+  }
+
+  .extract-path-only:hover {
+    border-color: var(--champagne);
+    color: var(--champagne);
+  }
+
+  .extract-options-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .extract-format-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .extract-fmt-btn {
+    padding: 4px 10px;
+    min-height: 28px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-subtle);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+
+  .extract-fmt-btn:hover {
+    color: var(--color-text-main);
+    border-color: var(--champagne);
+  }
+
+  .extract-fmt-btn:active {
+    transform: scale(0.97);
+  }
+
+  .extract-fmt-btn.active {
+    background: var(--champagne);
+    border-color: var(--champagne);
+    color: #0c0c0e;
+    font-weight: 600;
+  }
+
+  .extract-toggles {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .extract-output-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  #extract-output-textarea {
+    flex: 1;
+    min-height: 180px;
+    width: 100%;
+    resize: none;
+    background: var(--color-bg-card-solid);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--color-text-main);
+    outline: none;
+  }
+
   .col-chip-list {
     display: flex;
     flex-wrap: wrap;
@@ -2036,6 +2295,10 @@
             <span class="material-symbols-outlined" style="font-size:15px;">account_tree</span>
             JSON Explorer
           </button>
+          <button type="button" class="tab-btn" data-tab="extract" data-tooltip="Extract and export specific fields (e.g. all id or email values) recursively across any nested JSON response." data-tooltip-title="Field Extractor">
+            <span class="material-symbols-outlined" style="font-size:15px;">filter_alt</span>
+            Extract Fields
+          </button>
         </div>
 
         <!-- Dynamic Column Filter Drawer Trigger & Popover -->
@@ -2206,6 +2469,83 @@
             <span>No JSON loaded yet. Drop a file, paste JSON, or click Sample Data.</span>
           </div>
         </div>
+      </div>
+
+      <!-- Tab 5: Selective Field Extractor -->
+      <div id="extract-view" role="tabpanel" aria-label="Selective Field Extractor">
+        <div class="extract-controls-card">
+          <div class="extract-input-row">
+            <div class="extract-input-wrap">
+              <span class="material-symbols-outlined" style="font-size:15px; color:var(--champagne);">manage_search</span>
+              <input type="text" id="extract-field-input" placeholder="Enter field names or paths (e.g. id, email, user.id, *.id)..." autocomplete="off" spellcheck="false">
+              <button type="button" id="btn-extract-clear" style="background:none; border:none; color:var(--muted); cursor:pointer; display:none; padding:0 4px;" aria-label="Clear field query">&times;</button>
+            </div>
+            <div class="mode-switch-wrap" role="group" aria-label="Field matching mode">
+              <button type="button" class="mode-btn active" id="extract-mode-key" data-extract-mode="key" data-tooltip="Matches any key with this name at any nesting depth (e.g. 'id' finds id, user.id, items[].id)." data-tooltip-title="Match Key Name">
+                Key Name
+              </button>
+              <button type="button" class="mode-btn" id="extract-mode-path" data-extract-mode="path" data-tooltip="Matches exact or wildcard dot paths (e.g. 'data.users.id' or '*.id')." data-tooltip-title="Match Path">
+                Dot Path
+              </button>
+            </div>
+          </div>
+
+          <div id="extract-pills-bar" class="extract-pills-bar" aria-label="Discovered JSON fields">
+            <span style="font-size:11px; color:var(--muted);">Load or paste JSON to discover extractable fields...</span>
+          </div>
+
+          <div id="extract-path-scope" class="extract-path-scope" aria-label="Matched path sub-classes">
+            <div class="extract-path-scope-head">
+              <span id="extract-path-scope-label">Path Sub-Classes</span>
+              <div class="extract-path-scope-actions">
+                <button type="button" class="extract-scope-link" id="btn-extract-scope-all">Select All</button>
+                <button type="button" class="extract-scope-link" id="btn-extract-scope-none">Clear</button>
+              </div>
+            </div>
+            <div id="extract-path-chips" class="extract-path-chips"></div>
+          </div>
+
+          <div class="extract-options-row">
+            <div class="extract-format-group" role="group" aria-label="Export format">
+              <button type="button" class="extract-fmt-btn active" data-fmt="lines" data-tooltip="One extracted value per line (.txt)." data-tooltip-title="Line List">Lines (.txt)</button>
+              <button type="button" class="extract-fmt-btn" data-fmt="comma" data-tooltip="Single-line comma-separated list." data-tooltip-title="Comma List">Comma</button>
+              <button type="button" class="extract-fmt-btn" data-fmt="sql" data-tooltip="SQL IN (...) clause ready for database queries." data-tooltip-title="SQL IN Clause">SQL IN</button>
+              <button type="button" class="extract-fmt-btn" data-fmt="json" data-tooltip="Formatted JSON array (.json)." data-tooltip-title="JSON Array">JSON</button>
+              <button type="button" class="extract-fmt-btn" data-fmt="csv" data-tooltip="RFC-4180 CSV with header row (.csv)." data-tooltip-title="CSV Export">CSV</button>
+            </div>
+
+            <div class="extract-toggles">
+              <label class="checkbox-label" style="margin:0; font-size:11.5px;">
+                <input type="checkbox" id="extract-opt-unique">
+                Unique only
+              </label>
+              <label class="checkbox-label" style="margin:0; font-size:11.5px;">
+                <input type="checkbox" id="extract-opt-skip-empty" checked>
+                Skip null/empty
+              </label>
+              <label class="checkbox-label" style="margin:0; font-size:11.5px;">
+                <input type="checkbox" id="extract-opt-include-path">
+                Include path
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="extract-output-head">
+          <span class="section-label" id="extract-stats-label" aria-live="polite">0 values extracted</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="btn-extract-copy" class="btn btn-secondary" style="min-height:30px; padding:0 12px; font-size:11px;" disabled data-tooltip="Copy the extracted output directly to your clipboard." data-tooltip-title="Copy Extracted">
+              <span class="material-symbols-outlined" style="font-size:14px;">content_copy</span>
+              Copy Output
+            </button>
+            <button type="button" id="btn-extract-download" class="btn btn-primary" style="min-height:30px; padding:0 14px; font-size:11px;" disabled data-tooltip="Download the extracted field values in the selected format." data-tooltip-title="Download Extracted">
+              <span class="material-symbols-outlined" style="font-size:15px;">file_download</span>
+              Download
+            </button>
+          </div>
+        </div>
+
+        <textarea id="extract-output-textarea" readonly placeholder="Click any discovered field pill above (e.g. id) or type a field name to extract values..."></textarea>
       </div>
     </section>
   </main>
@@ -2967,6 +3307,7 @@
   });
 
   // ── Tab Navigation ───────────────────────────────────────────────────────
+  const extractView = document.getElementById("extract-view");
   document.querySelectorAll("#results-tabs .tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#results-tabs .tab-btn").forEach(b => b.classList.remove("active"));
@@ -2976,8 +3317,12 @@
       columnsView.style.display = tab === "columns" ? "flex" : "none";
       rawView.style.display = tab === "raw" ? "flex" : "none";
       treeView.style.display = tab === "tree" ? "flex" : "none";
+      if (extractView) extractView.style.display = tab === "extract" ? "flex" : "none";
       if (tab === "tree" && (treeNeedsUpdate || !jsonTreeContainer.querySelector(".json-node, .json-line"))) {
         renderCurrentJsonTree();
+      }
+      if (tab === "extract") {
+        refreshFieldExtractor();
       }
     });
   });
@@ -3261,6 +3606,9 @@
       btnDownloadRawXlsx.disabled = false;
       if (treeView && treeView.style.display === "flex") {
         renderCurrentJsonTree();
+      }
+      if (typeof refreshFieldExtractor === "function") {
+        refreshFieldExtractor();
       }
       runProcessing({ dryRun: false, autoTrigger: true });
     } else {
@@ -4394,6 +4742,391 @@
       },
       { passive: true }
     );
+  }
+
+  // ── Selective Field Extractor Engine ────────────────────────────────────
+  const extractFieldInput = document.getElementById("extract-field-input");
+  const btnExtractClear = document.getElementById("btn-extract-clear");
+  const extractPillsBar = document.getElementById("extract-pills-bar");
+  const extractOutputTextarea = document.getElementById("extract-output-textarea");
+  const extractStatsLabel = document.getElementById("extract-stats-label");
+  const btnExtractCopy = document.getElementById("btn-extract-copy");
+  const btnExtractDownload = document.getElementById("btn-extract-download");
+  const extractOptUnique = document.getElementById("extract-opt-unique");
+  const extractOptSkipEmpty = document.getElementById("extract-opt-skip-empty");
+  const extractOptIncludePath = document.getElementById("extract-opt-include-path");
+  const extractPathScope = document.getElementById("extract-path-scope");
+  const extractPathScopeLabel = document.getElementById("extract-path-scope-label");
+  const extractPathChips = document.getElementById("extract-path-chips");
+  const btnExtractScopeAll = document.getElementById("btn-extract-scope-all");
+  const btnExtractScopeNone = document.getElementById("btn-extract-scope-none");
+
+  let extractMatchMode = "key"; // "key" | "path"
+  let extractFormat = "lines";  // "lines" | "comma" | "sql" | "json" | "csv"
+  let extractFieldIndex = [];   // [{ key, path, value }]
+  let extractLastText = "";
+  let extractExcludedPaths = new Set();
+  let extractLastQuerySig = "";
+
+  function walkJsonForExtractor(node, currentPath, out) {
+    if (node === null || node === undefined) return;
+    if (Array.isArray(node)) {
+      for (let i = 0; i < node.length; i++) {
+        walkJsonForExtractor(node[i], currentPath, out);
+      }
+      return;
+    }
+    if (typeof node === "object") {
+      const keys = Object.keys(node);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const nextPath = currentPath ? `${currentPath}.${k}` : k;
+        const val = node[k];
+        if (val === null || typeof val !== "object") {
+          out.push({ key: k, path: nextPath, value: val });
+        } else {
+          out.push({ key: k, path: nextPath, value: val, isComplex: true });
+          walkJsonForExtractor(val, nextPath, out);
+        }
+      }
+    }
+  }
+
+  function refreshFieldExtractor() {
+    extractFieldIndex = [];
+    const sourceRoot = rawJsonRoot !== null ? rawJsonRoot : (parsedRecords.length > 0 ? parsedRecords : null);
+    if (!sourceRoot) {
+      if (extractPillsBar) {
+        extractPillsBar.innerHTML = `<span style="font-size:11px; color:var(--muted);">Load or paste JSON to discover extractable fields...</span>`;
+      }
+      if (extractOutputTextarea) extractOutputTextarea.value = "";
+      if (extractStatsLabel) extractStatsLabel.textContent = "0 values extracted";
+      if (btnExtractCopy) btnExtractCopy.disabled = true;
+      if (btnExtractDownload) btnExtractDownload.disabled = true;
+      return;
+    }
+
+    walkJsonForExtractor(sourceRoot, "", extractFieldIndex);
+    renderExtractorPills();
+    runFieldExtraction();
+  }
+
+  function getSelectedQueryTokens() {
+    if (!extractFieldInput) return [];
+    return extractFieldInput.value
+      .split(",")
+      .map(s => s.trim())
+      .filter(Boolean);
+  }
+
+  function renderExtractorPills() {
+    if (!extractPillsBar) return;
+    const counts = new Map();
+    for (let i = 0; i < extractFieldIndex.length; i++) {
+      const item = extractFieldIndex[i];
+      if (item.isComplex) continue;
+      const label = extractMatchMode === "key" ? item.key : item.path;
+      counts.set(label, (counts.get(label) || 0) + 1);
+    }
+
+    const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    if (sorted.length === 0) {
+      extractPillsBar.innerHTML = `<span style="font-size:11px; color:var(--muted);">No primitive fields discovered in JSON.</span>`;
+      return;
+    }
+
+    const activeTokens = new Set(getSelectedQueryTokens().map(t => t.toLowerCase()));
+    const maxPills = 60;
+    const displayList = sorted.slice(0, maxPills);
+    let html = "";
+    displayList.forEach(([field, count]) => {
+      const isActive = activeTokens.has(field.toLowerCase());
+      html += `<button type="button" class="extract-field-pill ${isActive ? "active" : ""}" data-extract-field="${escapeHtml(field)}" aria-pressed="${isActive ? "true" : "false"}">${escapeHtml(field)}<span class="extract-pill-count">(${count})</span></button>`;
+    });
+    if (sorted.length > maxPills) {
+      html += `<span style="font-size:10.5px; color:var(--muted); align-self:center; padding:0 4px;">+${sorted.length - maxPills} more (type to search)</span>`;
+    }
+    extractPillsBar.innerHTML = html;
+
+    extractPillsBar.querySelectorAll(".extract-field-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const field = pill.dataset.extractField;
+        const tokens = getSelectedQueryTokens();
+        const idx = tokens.findIndex(t => t.toLowerCase() === field.toLowerCase());
+        if (idx >= 0) {
+          tokens.splice(idx, 1);
+        } else {
+          tokens.push(field);
+        }
+        extractFieldInput.value = tokens.join(", ");
+        if (btnExtractClear) btnExtractClear.style.display = extractFieldInput.value ? "inline" : "none";
+        renderExtractorPills();
+        runFieldExtraction();
+      });
+    });
+  }
+
+  function matchExtractorToken(item, token) {
+    const t = token.toLowerCase();
+    if (extractMatchMode === "key") {
+      if (t.includes("*")) {
+        const re = new RegExp("^" + t.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$");
+        return re.test(item.key.toLowerCase());
+      }
+      return item.key.toLowerCase() === t;
+    } else {
+      if (t.includes("*")) {
+        const re = new RegExp("^" + t.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$");
+        return re.test(item.path.toLowerCase());
+      }
+      return item.path.toLowerCase() === t;
+    }
+  }
+
+  function formatScalarForCsv(val) {
+    const s = val === null || val === undefined ? "" : String(val);
+    if (/[",\n\r]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function runFieldExtraction() {
+    if (!extractOutputTextarea || !extractStatsLabel) return;
+    const tokens = getSelectedQueryTokens();
+    if (btnExtractClear) btnExtractClear.style.display = tokens.length > 0 ? "inline" : "none";
+
+    if (tokens.length === 0 || extractFieldIndex.length === 0) {
+      extractLastText = "";
+      extractOutputTextarea.value = "";
+      extractStatsLabel.textContent = "0 values extracted";
+      if (extractPathScope) extractPathScope.classList.remove("visible");
+      if (btnExtractCopy) btnExtractCopy.disabled = true;
+      if (btnExtractDownload) btnExtractDownload.disabled = true;
+      return;
+    }
+
+    const skipEmpty = extractOptSkipEmpty ? extractOptSkipEmpty.checked : true;
+    const uniqueOnly = extractOptUnique ? extractOptUnique.checked : false;
+    const includePath = extractOptIncludePath ? extractOptIncludePath.checked : false;
+
+    const querySig = extractMatchMode + "|" + tokens.join(",").toLowerCase();
+    if (querySig !== extractLastQuerySig) {
+      extractExcludedPaths.clear();
+      extractLastQuerySig = querySig;
+    }
+
+    const preFiltered = [];
+    const pathCounts = new Map();
+    for (let i = 0; i < extractFieldIndex.length; i++) {
+      const item = extractFieldIndex[i];
+      if (item.isComplex) continue;
+      if (!tokens.some(tok => matchExtractorToken(item, tok))) continue;
+      if (skipEmpty && (item.value === null || item.value === undefined || item.value === "")) continue;
+      preFiltered.push(item);
+      pathCounts.set(item.path, (pathCounts.get(item.path) || 0) + 1);
+    }
+
+    const distinctPaths = Array.from(pathCounts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+    if (extractPathScope && extractPathChips && extractPathScopeLabel) {
+      if (distinctPaths.length > 1) {
+        extractPathScope.classList.add("visible");
+        const activePathCount = distinctPaths.filter(([p]) => !extractExcludedPaths.has(p)).length;
+        extractPathScopeLabel.textContent = `Path Sub-Classes (${activePathCount}/${distinctPaths.length} active)`;
+        let chipsHtml = "";
+        distinctPaths.forEach(([pathStr, cnt]) => {
+          const isActive = !extractExcludedPaths.has(pathStr);
+          chipsHtml += `<span class="extract-path-chip ${isActive ? "active" : ""}" data-scope-path="${escapeHtml(pathStr)}" role="button" tabindex="0" aria-pressed="${isActive ? "true" : "false"}">` +
+            `<span class="material-symbols-outlined" style="font-size:13px;">${isActive ? "check_box" : "check_box_outline_blank"}</span>` +
+            `<span>${escapeHtml(pathStr)}</span>` +
+            `<span class="extract-pill-count">(${cnt})</span>` +
+            `<button type="button" class="extract-path-only" data-only-path="${escapeHtml(pathStr)}" title="Isolate only this path">only</button>` +
+            `</span>`;
+        });
+        extractPathChips.innerHTML = chipsHtml;
+
+        extractPathChips.querySelectorAll(".extract-path-chip").forEach(chip => {
+          const togglePath = () => {
+            const p = chip.dataset.scopePath;
+            if (extractExcludedPaths.has(p)) {
+              extractExcludedPaths.delete(p);
+            } else {
+              extractExcludedPaths.add(p);
+            }
+            runFieldExtraction();
+          };
+          chip.addEventListener("click", (e) => {
+            if (e.target.closest(".extract-path-only")) return;
+            togglePath();
+          });
+          chip.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              togglePath();
+            }
+          });
+        });
+
+        extractPathChips.querySelectorAll(".extract-path-only").forEach(onlyBtn => {
+          onlyBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const targetPath = onlyBtn.dataset.onlyPath;
+            extractExcludedPaths.clear();
+            distinctPaths.forEach(([p]) => {
+              if (p !== targetPath) extractExcludedPaths.add(p);
+            });
+            runFieldExtraction();
+          });
+        });
+      } else {
+        extractPathScope.classList.remove("visible");
+      }
+    }
+
+    const matched = [];
+    const seen = new Set();
+
+    for (let i = 0; i < preFiltered.length; i++) {
+      const item = preFiltered[i];
+      if (distinctPaths.length > 1 && extractExcludedPaths.has(item.path)) continue;
+
+      const dedupeKey = includePath ? `${item.path}\0${String(item.value)}` : String(item.value);
+      if (uniqueOnly) {
+        if (seen.has(dedupeKey)) continue;
+        seen.add(dedupeKey);
+      }
+      matched.push(item);
+    }
+
+    const uniqueCount = new Set(matched.map(m => String(m.value))).size;
+    let formatted = "";
+
+    if (extractFormat === "lines") {
+      formatted = matched.map(m => includePath ? `${m.path}: ${m.value}` : String(m.value)).join("\n");
+    } else if (extractFormat === "comma") {
+      formatted = matched.map(m => includePath ? `${m.path}=${m.value}` : String(m.value)).join(", ");
+    } else if (extractFormat === "sql") {
+      const sqlVals = matched.map(m => {
+        if (typeof m.value === "number" || typeof m.value === "boolean") return String(m.value);
+        return "'" + String(m.value).replace(/'/g, "''") + "'";
+      });
+      formatted = sqlVals.length > 0 ? `(${sqlVals.join(", ")})` : "";
+    } else if (extractFormat === "json") {
+      const payload = includePath || tokens.length > 1
+        ? matched.map(m => ({ field: includePath ? m.path : m.key, value: m.value }))
+        : matched.map(m => m.value);
+      formatted = JSON.stringify(payload, null, 2);
+    } else if (extractFormat === "csv") {
+      if (includePath || tokens.length > 1) {
+        const lines = ["field,value"];
+        matched.forEach(m => {
+          lines.push(`${formatScalarForCsv(includePath ? m.path : m.key)},${formatScalarForCsv(m.value)}`);
+        });
+        formatted = lines.join("\n");
+      } else {
+        const header = tokens[0] || "value";
+        const lines = [formatScalarForCsv(header)];
+        matched.forEach(m => lines.push(formatScalarForCsv(m.value)));
+        formatted = lines.join("\n");
+      }
+    }
+
+    extractLastText = formatted;
+    extractOutputTextarea.value = formatted;
+    extractStatsLabel.textContent = `${matched.length.toLocaleString()} values extracted (${uniqueCount.toLocaleString()} unique)`;
+    if (btnExtractCopy) btnExtractCopy.disabled = matched.length === 0;
+    if (btnExtractDownload) btnExtractDownload.disabled = matched.length === 0;
+  }
+
+  if (extractFieldInput) {
+    extractFieldInput.addEventListener("input", () => {
+      renderExtractorPills();
+      runFieldExtraction();
+    });
+  }
+
+  if (btnExtractClear) {
+    btnExtractClear.addEventListener("click", () => {
+      extractFieldInput.value = "";
+      renderExtractorPills();
+      runFieldExtraction();
+      extractFieldInput.focus();
+    });
+  }
+
+  document.querySelectorAll("[data-extract-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-extract-mode]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      extractMatchMode = btn.dataset.extractMode;
+      renderExtractorPills();
+      runFieldExtraction();
+    });
+  });
+
+  document.querySelectorAll(".extract-fmt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".extract-fmt-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      extractFormat = btn.dataset.fmt;
+      runFieldExtraction();
+    });
+  });
+
+  [extractOptUnique, extractOptSkipEmpty, extractOptIncludePath].forEach(el => {
+    if (el) el.addEventListener("change", runFieldExtraction);
+  });
+
+  if (btnExtractScopeAll) {
+    btnExtractScopeAll.addEventListener("click", () => {
+      extractExcludedPaths.clear();
+      runFieldExtraction();
+    });
+  }
+
+  if (btnExtractScopeNone) {
+    btnExtractScopeNone.addEventListener("click", () => {
+      extractPathChips.querySelectorAll(".extract-path-chip").forEach(chip => {
+        extractExcludedPaths.add(chip.dataset.scopePath);
+      });
+      runFieldExtraction();
+    });
+  }
+
+  if (btnExtractCopy) {
+    btnExtractCopy.addEventListener("click", async () => {
+      if (!extractLastText) return;
+      try {
+        await navigator.clipboard.writeText(extractLastText);
+        const origHtml = btnExtractCopy.innerHTML;
+        btnExtractCopy.innerHTML = `<span class="material-symbols-outlined" style="font-size:14px;">check</span> Copied`;
+        setTimeout(() => { btnExtractCopy.innerHTML = origHtml; }, 1600);
+      } catch (_) {
+        extractOutputTextarea.select();
+        document.execCommand("copy");
+      }
+    });
+  }
+
+  if (btnExtractDownload) {
+    btnExtractDownload.addEventListener("click", () => {
+      if (!extractLastText) return;
+      const extMap = { lines: "txt", comma: "txt", sql: "sql", json: "json", csv: "csv" };
+      const mimeMap = { lines: "text/plain", comma: "text/plain", sql: "text/plain", json: "application/json", csv: "text/csv" };
+      const ext = extMap[extractFormat] || "txt";
+      const mime = mimeMap[extractFormat] || "text/plain";
+      const tokens = getSelectedQueryTokens();
+      const slug = (tokens.join("_").replace(/[^a-zA-Z0-9_-]+/g, "_") || "extracted").slice(0, 40);
+      const blob = new Blob([extractLastText], { type: `${mime};charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `unnest_${slug}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
   }
 
   setupThemeToggle();
