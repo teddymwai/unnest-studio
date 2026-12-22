@@ -1,6 +1,6 @@
 # Sample Datasets & Conversion Outputs
 
-This directory contains real-world, production-scale JSON datasets used for benchmarking, stress-testing, and regression validation of **Unnest Studio** (`flatJSON2csv`).
+This directory contains real-world, production-scale JSON datasets used for benchmarking, stress-testing, and regression validation of **Unnest Studio** (`unnest`).
 
 ---
 

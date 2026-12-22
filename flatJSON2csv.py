@@ -1,6 +1,6 @@
-"""flatJSON2csv: ted thought this was functional & fancy
+"""Unnest Studio (`unnest`): ted thought this was functional & fancy
 
-Local, streaming JSON and NDJSON to CSV converter designed for sensitive,
+Local, streaming JSON and NDJSON to CSV/Excel converter designed for sensitive,
 deeply nested datasets.
 """
 
@@ -18,7 +18,7 @@ from converter import ConverterError, discover_inputs, load_config, run_conversi
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="unnest",
-        description="Unnest Studio (flatJSON2csv) — The local, privacy-first JSON to tabular studio.\nLocal, streaming JSON and NDJSON to CSV/Excel converter for sensitive datasets.",
+        description="Unnest Studio — The local, privacy-first JSON to tabular studio.\nLocal, streaming JSON and NDJSON to CSV/Excel converter for sensitive datasets.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("-v", "--version", action="version", version="Unnest Studio 2.1.0 (unnest-studio)")
@@ -88,7 +88,7 @@ def launch_web(port: int = 8765) -> int:
             pass  # Keep loopback server quiet
 
     url = f"http://127.0.0.1:{port}"
-    print(f"flatJSON2csv: launching local web GUI at {url}")
+    print(f"unnest: launching local web GUI at {url}")
     print("Zero network telemetry · 100% in-browser processing")
     print("Press Ctrl+C to stop server.")
 
@@ -101,10 +101,10 @@ def launch_web(port: int = 8765) -> int:
         with socketserver.TCPServer(("127.0.0.1", port), LocalHandler) as httpd:
             httpd.serve_forever()
     except KeyboardInterrupt:
-        print("\nflatJSON2csv web GUI stopped.")
+        print("\nunnest web GUI stopped.")
         return 0
     except OSError as err:
-        print(f"flatJSON2csv: could not bind to port {port}: {err}", file=sys.stderr)
+        print(f"unnest: could not bind to port {port}: {err}", file=sys.stderr)
         return 1
 
 
@@ -175,7 +175,7 @@ def main(argv: list[str] | None = None) -> int:
                     print(column)
         return 0
     except (ConverterError, OSError, json.JSONDecodeError, ValueError) as exc:
-        print(f"flatJSON2csv: {exc}", file=sys.stderr)
+        print(f"unnest: {exc}", file=sys.stderr)
         return 2
 
 

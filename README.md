@@ -1,4 +1,4 @@
-# Unnest Studio (formerly flatJSON2csv)
+# Unnest Studio
 
 > *The local, privacy-first JSON to tabular studio.*
 >
@@ -32,30 +32,36 @@ python -m pip install -e .
 python -m pip install -e ".[excel]"
 ```
 
-Or run directly with Python:
+Once installed, invoke the CLI with `unnest` (or the registered aliases `unnest-studio` and legacy `flatJSON2csv`):
 
 ```sh
 # Export to CSV (default)
-python flatJSON2csv.py input.json -o output.csv
+unnest input.json -o output.csv
 
 # Export to Excel (.xlsx)
-python flatJSON2csv.py input.json -o output.xlsx
+unnest input.json -o output.xlsx
+```
+
+Or run the script directly with Python without installing:
+
+```sh
+python flatJSON2csv.py input.json -o output.csv
 ```
 
 ---
 
 ## Web GUI (Local & GitHub Pages)
 
-`flatJSON2csv` includes a self-contained, client-side web application inspired by the `ui-mantra/` design specifications. It runs with zero data exfiltration: all parsing, flattening, and CSV generation occur purely in-browser via JavaScript.
+**Unnest Studio** includes a self-contained, client-side web application inspired by the `ui-mantra/` design specifications. It runs with zero data exfiltration: all parsing, flattening, and CSV generation occur purely in-browser via JavaScript.
 
 ### 1. Launching Locally via CLI
 
 ```sh
 # Start loopback server and open default browser at http://127.0.0.1:8765
-flatJSON2csv --web
+unnest --web
 
 # Or specify a custom port
-flatJSON2csv --web 9000
+unnest --web 9000
 ```
 
 You can also simply open `unnest_studio.html` (or `web/index.html`) directly in any browser (`file:///...`).
@@ -75,23 +81,23 @@ When deployed to `https://<username>.github.io/<repo>/`, users can drop sensitiv
 ### Single File
 
 ```sh
-flatJSON2csv response.json -o response.csv
+unnest response.json -o response.csv
 ```
 
 ### Directory or Glob (Batch Mode)
 
 ```sh
 # All JSON/NDJSON files in a directory
-flatJSON2csv exports/ -o converted/
+unnest exports/ -o converted/
 
 # Recursive glob
-flatJSON2csv 'exports/**/*.json' -o converted/
+unnest 'exports/**/*.json' -o converted/
 ```
 
 ### Inspect Schema Without Writing (`--dry-run`)
 
 ```sh
-flatJSON2csv response.json -o unused.csv --dry-run
+unnest response.json -o unused.csv --dry-run
 ```
 Discovers all columns and prints them to `stdout` along with the column count, without writing a CSV file to disk.
 
@@ -100,10 +106,10 @@ Discovers all columns and prints them to `stdout` along with the column count, w
 For top-level JSON objects containing enveloped data (e.g., `{"status":"ok", "data":{"items":[...]}}`):
 
 ```sh
-flatJSON2csv api_response.json -o output.csv --input-path data.items
+unnest api_response.json -o output.csv --input-path data.items
 ```
 
-If `--input-path` is omitted for a top-level object, `flatJSON2csv` automatically locates the shallowest object array.
+If `--input-path` is omitted for a top-level object, `unnest` automatically locates the shallowest object array.
 
 ---
 
@@ -117,8 +123,8 @@ Configurable via `--flatten` (default: `depth:2`):
 - `--columns col1,col2`: Extract only specified paths in exact order, skipping column discovery.
 
 ```sh
-flatJSON2csv input.json -o out.csv --flatten depth:3
-flatJSON2csv input.json -o out.csv --columns id,user.name,status
+unnest input.json -o out.csv --flatten depth:3
+unnest input.json -o out.csv --columns id,user.name,status
 ```
 
 ---
@@ -133,9 +139,9 @@ Configurable via `--array-strategy` (default: `json`):
 - `explode`: Emit a new CSV row per array element. Use `--allow-cartesian` if multiple arrays are exploded simultaneously.
 
 ```sh
-flatJSON2csv input.json -o out.csv --array-strategy join --array-delimiter " | "
-flatJSON2csv input.json -o out.csv --array-strategy columns --array-cap 5
-flatJSON2csv input.json -o out.csv --array-strategy explode --allow-cartesian
+unnest input.json -o out.csv --array-strategy join --array-delimiter " | "
+unnest input.json -o out.csv --array-strategy columns --array-cap 5
+unnest input.json -o out.csv --array-strategy explode --allow-cartesian
 ```
 
 ---
@@ -176,7 +182,7 @@ flatJSON2csv input.json -o out.csv --array-strategy explode --allow-cartesian
 ## Repository Structure
 
 ```text
-flatJSON/
+unnest-studio/
 ├── docs/                 # Documentation, SCHEMA.md, RELEASE_REGISTER.md, and release notes
 ├── samples/              # Real-world benchmark JSON datasets and sample outputs
 ├── tests/                # Automated unit and regression test suite
@@ -185,7 +191,7 @@ flatJSON/
 ├── unnest_studio.html    # Standalone, zero-install Web Studio GUI
 ├── flatJSON2csv.py       # Command-line interface and local loopback server
 ├── converter.py          # Core streaming two-pass conversion engine
-├── pyproject.toml        # Package metadata and entry points (unnest, flatJSON2csv)
+├── pyproject.toml        # Package metadata and entry points (unnest, unnest-studio, flatJSON2csv)
 └── requirements.txt      # Python runtime dependencies (ijson)
 ```
 
@@ -211,4 +217,4 @@ For full details on input shapes, array handling, and nested path flattening, se
 
 ## Design System & Future Interfaces
 
-The design tokens and interface standards in [`ui-mantra/`](ui-mantra/README.md) define the visual language (typography, dark forest palette, Apple HIG geometry, and zero-emoji mandate) for upcoming web and online interfaces for `flatJSON2csv`.
+The design tokens and interface standards in [`ui-mantra/`](ui-mantra/README.md) define the visual language (typography, dual-mode palette, Apple HIG geometry, and zero-emoji mandate) for **Unnest Studio** interfaces.
